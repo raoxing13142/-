@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="折页">
+  <meta name="theme-color" content="#EEF4FB" id="metaThemeColor">
+  <title>折页 · FOLD｜湖南工程学院南校区手绘交互地图</title>
+  <meta name="description" content="湖南工程学院南校区 4 种画风手绘交互地图：暖绒羊毛毡、奶油可爱风、二次元风与纯白极简，涵盖 38 处校内外地标与南门小吃街，可漫游打卡、生成校园足迹海报与 A5 折页。">
+  <meta itemprop="name" content="折页 · FOLD｜湖工院南校区 4 画风手绘交互地图">
+  <meta itemprop="description" content="切换羊毛毡/可爱/二次元/极简 4 种画风逛南校区，连南门外卖架、小吃街和智慧树都在！">
+  <meta itemprop="image" content="assets/share-cover.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="折页 · FOLD｜湖工院南校区 4 画风手绘交互地图">
+  <meta property="og:description" content="切换羊毛毡/可爱/二次元/极简 4 种画风逛南校区，连南门外卖架、小吃街和智慧树都在，还能一键生成校园足迹海报与 A5 折页。">
+  <meta property="og:image" content="assets/share-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@500;700;900&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@500;700;900&display=swap"></noscript>
+  <link rel="stylesheet" href="css/styles.css?v=49">
+</head>
+<body data-theme="iceblue">
+  <!-- Real iOS 26 Pure Optical Liquid Glass Filter (True Edge Refraction + RGB Prism Dispersion, Zero White Blowout) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="lg-refract" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+        <feImage id="lg-map-card" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="0.065" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="lg-dock-refract" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+        <feImage id="lg-map-pill" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="0.090" xChannelSelector="R" yChannelSelector="G" result="dispR" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="0.075" xChannelSelector="R" yChannelSelector="G" result="dispG" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="0.060" xChannelSelector="R" yChannelSelector="G" result="dispB" />
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+        <feBlend in="r" in2="g" mode="screen" result="rg" />
+        <feBlend in="rg" in2="b" mode="screen" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Dreamy Luminous Mesh Backdrop (Makes Liquid Glass Refraction Pop!) -->
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-orb orb-4"></div>
+  </div>
+
+  <!-- Main App Shell (Scales back smoothly when iOS Sheet opens) -->
+  <div id="appShell" class="app-shell">
+
+    <!-- Minimalist Frosted Header -->
+    <header class="ios-navbar">
+      <div class="navbar-inner">
+        <div class="navbar-left">
+          <span class="brand-mark">折页</span>
+          <span class="brand-sub">FOLD · A5</span>
+          <span class="save-dot-indicator" id="draftStatusBadge">已保存</span>
+        </div>
+
+        <!-- Mobile Segmented Control (Gliding iOS Pill: 3 Modes) -->
+        <div class="segmented-wrap mobile-only">
+          <div class="ios-segmented three-tabs" role="tablist" id="mainSegmented" data-active="edit">
+            <div class="segmented-thumb" id="segmentedThumb"></div>
+            <button class="seg-btn active" role="tab" data-tab="edit" aria-selected="true">目录</button>
+            <button class="seg-btn" role="tab" data-tab="preview" aria-selected="false">成册</button>
+            <button class="seg-btn" role="tab" data-tab="roam" aria-selected="false">漫游</button>
+          </div>
+        </div>
+
+        <div class="navbar-right">
+          <button class="icon-ghost-btn" id="btnBookshelf" aria-label="书架与多册切换" title="书架（多本折页）">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </button>
+          <button class="icon-ghost-btn" id="btnSettings" aria-label="设置" title="设置">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+
+          <button class="desktop-export-btn" id="btnDesktopExport">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg>
+            <span>导出册子</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Studio Workspace -->
+    <main class="studio-layout">
+
+      <!-- LEFT SIDEBAR: Whisper-Quiet Apple Notes / Craft Editor -->
+      <aside class="tab-view active editor-pane" id="viewEdit" data-tab="edit">
+        <!-- Editorial Cover Header (No noisy boxes, feels like writing on fine paper) -->
+        <div class="cover-block">
+          <div class="cover-meta-line">
+            <button class="anchor-inline-btn" id="btnOpenRoamQuick" title="切换到校园漫游模式">
+              <span class="anchor-dot"></span>
+              <span>湖南工程学院 · <strong>南校区</strong></span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <button class="quiet-reset-btn" id="btnClearDemo" hidden>新建空白册</button>
+          </div>
+
+          <input type="text" id="inputBookTitle" class="title-input" maxlength="14" placeholder="册子标题…" value="小狐狸的南校区">
+          <input type="text" id="inputBookSub" class="subtitle-input" maxlength="26" placeholder="写一句副标题…" value="在湖南工程学院南校区留下的四年脚印">
+
+          <div class="author-row">
+            <input type="text" id="inputBookAuthor" class="author-input" maxlength="12" placeholder="署名（选填）" value="林同学 · 2026">
+            <span class="page-count-label" id="totalPagesBadge">07 PAGES</span>
+          </div>
+        </div>
+
+        <div class="hairline-sep"></div>
+
+        <!-- Spots List Header (Desktop add button only; mobile uses bottom dock so never duplicated!) -->
+        <div class="list-header" id="spotsListHeader">
+          <span class="list-title">收录地点</span>
+          <button class="add-inline-btn desktop-only-inline" id="btnAddSpotTop">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span>记一处</span>
+          </button>
+        </div>
+
+        <!-- Clean Spots List -->
+        <div class="spots-list" id="spotsList"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title">暂无收录地点</p>
+          <p class="empty-desc">从常去的地方开始，添一张照片，留一句短记</p>
+          <div class="empty-actions">
+            <button class="primary-pill-btn" id="btnAddSpotEmpty">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span>记录第一处</span>
+            </button>
+            <button class="ghost-pill-btn" id="btnRestoreDemo">查看示例册子</button>
+          </div>
+        </div>
+
+        <div class="bottom-spacer"></div>
+      </aside>
+
+      <!-- RIGHT GALLERY STAGE: Interactive A5 Book Showcase + Filmstrip -->
+      <section class="tab-view preview-pane" id="viewPreview" data-tab="preview">
+        <!-- Stage Top Bar -->
+        <div class="stage-bar">
+          <div class="stage-meta">
+            <span class="stage-page-tag" id="stagePageTag">01 / 07</span>
+            <span class="stage-page-name" id="stagePageName">封面</span>
+          </div>
+          <div class="stage-controls">
+            <div class="view-mode-switch" id="viewModeSwitch" data-active="single">
+              <div class="mode-thumb" id="modeThumb"></div>
+              <button class="mode-btn active" data-mode="single" title="单页精览">精览</button>
+              <button class="mode-btn" data-mode="grid" title="全册总览">总览</button>
+              <button class="mode-btn" data-mode="roam" title="校园漫游">漫游</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode A: Open Book Spread / Single A5 Stage -->
+        <div class="stage-single-wrap" id="stageSingleWrap">
+          <button class="stage-arrow prev" id="btnStagePrev" aria-label="上一页">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+
+          <div class="a5-spread-stage" id="a5SpreadStage">
+            <div class="a5-hero-frame" id="a5HeroFrame" title="点击放大全屏预览">
+              <div class="a5-hero-skeleton" id="a5HeroSkeleton">正在排印 A5 样张…</div>
+              <img id="a5HeroImg" alt="A5 折页预览" hidden>
+            </div>
+            <div class="a5-hero-frame secondary-page" id="a5SecondFrame" title="点击放大全屏预览" hidden>
+              <img id="a5SecondImg" alt="A5 折页对页预览">
+            </div>
+          </div>
+
+          <button class="stage-arrow next" id="btnStageNext" aria-label="下一页">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <!-- Sleek Filmstrip Thumbnail Strip -->
+        <div class="filmstrip-wrap" id="filmstripWrap">
+          <div class="filmstrip" id="filmstrip"></div>
+        </div>
+
+        <!-- Mode B: All Pages Editorial Grid -->
+        <div class="a5-grid-stream" id="a5PreviewStream" hidden></div>
+
+        <!-- Mode C: Interactive Little Fox Wool-Felt Campus Roam -->
+        <div class="fox-roam-wrap" id="foxRoamWrap" hidden></div>
+
+        <div class="bottom-spacer"></div>
+      </section>
+    </main>
+
+    <!-- Mobile Floating Bottom Dock -->
+    <div class="bottom-dock">
+      <button class="dock-secondary-btn" id="btnQuickAdd">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+        <span>记一处</span>
+      </button>
+      <button class="dock-primary-btn" id="btnOpenExport">
+        <span>生成 A5 折页</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+          <polyline points="16 6 12 2 8 6"></polyline>
+          <line x1="12" y1="2" x2="12" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Dimmed Backdrop for iOS Sheets -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+
+  <!-- SHEET 1: ADD / EDIT SPOT -->
+  <div class="ios-sheet" id="sheetSpot" role="dialog" aria-modal="true" aria-labelledby="sheetSpotTitle">
+    <div class="sheet-grabber"></div>
+    <div class="sheet-header">
+      <button class="sheet-text-btn muted" data-close-sheet>取消</button>
+      <h3 id="sheetSpotTitle">记录地点</h3>
+      <button class="sheet-text-btn primary" id="btnSaveSpot">保存</button>
+    </div>
+
+    <div class="sheet-body">
+      <div class="form-block">
+        <label class="photo-dropzone" id="photoDropzone">
+          <input type="file" id="inputSpotPhoto" accept="image/*" hidden>
+          <img id="spotPhotoPreview" class="photo-preview-img" alt="地点照片预览" hidden>
+          <div class="photo-placeholder" id="photoPlaceholder">
+            <div class="photo-icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <strong>选择现场照片</strong>
+            <span>支持相册原图，自动优化画质并适配 A5 排印</span>
+          </div>
+          <span class="photo-exif-badge" id="exifBadge" hidden></span>
+          <div class="photo-action-chips" id="photoActionChips" hidden>
+            <span class="photo-change-chip">更换</span>
+            <button type="button" class="photo-remove-chip" id="btnRemovePhoto">移除</button>
+          </div>
+        </label>
+        <div class="focus-slider-row" id="photoFocusRow" hidden>
+          <span>裁切焦点（上下微调）</span>
+          <input type="range" id="inputPhotoFocusY" min="0" max="100" value="50">
+          <span class="focus-val" id="photoFocusVal">50%</span>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="field-label-row">
+          <label for="inputPoiSearch">店名 / 地点</label>
+          <span class="category-badge" id="spotCategoryBadge">吃喝</span>
+        </div>
+        <div class="poi-search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="inputPoiSearch" placeholder="搜索 38 处校内外地标，或输入自定义地点…" autocomplete="off">
+          <button type="button" class="clear-input-btn" id="btnClearPoi" hidden>✕</button>
+        </div>
+
+        <div class="poi-results" id="poiResults" hidden></div>
+
+        <div class="category-pills" id="categoryPills">
+          <button type="button" class="cat-pill active" data-cat="food">吃喝</button>
+          <button type="button" class="cat-pill" data-cat="hangout">逛坐</button>
+          <button type="button" class="cat-pill" data-cat="scenery">风景</button>
+          <button type="button" class="cat-pill" data-cat="general">通用</button>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="field-label-row">
+          <label>在校园地图上点选位置（支持缩放拖拽）</label>
+          <span class="walk-readout" id="spotLocReadout">未标点</span>
+        </div>
+        <div class="pin-picker-wrap">
+          <canvas id="pinPickerCanvas" width="760" height="585"></canvas>
+          <div class="pin-zoom-controls">
+            <button type="button" class="pin-zoom-btn" id="btnPinZoomIn" title="放大">+</button>
+            <button type="button" class="pin-zoom-btn" id="btnPinZoomOut" title="缩小">−</button>
+            <button type="button" class="pin-zoom-btn" id="btnPinZoomReset" title="重置视图">↺</button>
+          </div>
+          <div class="pin-picker-hint">拖动浏览 · 滚轮/双指缩放 · 轻点图面任意处落点</div>
+        </div>
+        <div class="quick-loc-controls">
+          <div class="scheme-a-row scrollable-pills" id="landmarkQuickPills">
+            <span class="scheme-a-label">校内地标</span>
+          </div>
+          <div class="scheme-a-row" id="momentQuickPills">
+            <span class="scheme-a-label">出没标签</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="field-label-row"><label for="inputSpotDate">记录日期</label></div>
+        <input type="date" id="inputSpotDate" class="ios-input">
+      </div>
+
+      <div class="form-block">
+        <div class="field-label-row">
+          <label for="inputSpotNote">地点短记</label>
+          <button type="button" class="shuffle-prompt-btn" id="btnShufflePrompt">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>换一条灵感</span>
+          </button>
+        </div>
+        <div class="note-box">
+          <textarea id="inputSpotNote" rows="2" maxlength="30" placeholder="写下一句简短记录，或使用键盘语音输入…"></textarea>
+          <div class="note-footer">
+            <span class="voice-tip">支持键盘语音输入 · 记下具体招牌或细节更有温度</span>
+            <span class="char-counter" id="charCounter">0 / 30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <label class="ios-toggle-row">
+          <div class="toggle-text">
+            <strong>设为折页封面图</strong>
+            <span>开启后，这张照片将印在第 01 页封面</span>
+          </div>
+          <input type="checkbox" id="inputSpotCover" class="ios-switch">
+        </label>
+      </div>
+
+      <button type="button" class="danger-block-btn" id="btnDeleteSpot" hidden>从折页中移除</button>
+    </div>
+  </div>
+
+  <!-- SHEET 2: ANCHOR & SETTINGS -->
+  <div class="ios-sheet compact" id="sheetSettings" role="dialog" aria-modal="true" aria-labelledby="sheetSettingsTitle">
+    <div class="sheet-grabber"></div>
+    <div class="sheet-header">
+      <button class="sheet-text-btn muted" data-close-sheet>关闭</button>
+      <h3 id="sheetSettingsTitle">设置</h3>
+      <button class="sheet-text-btn primary" id="btnSaveSettings">完成</button>
+    </div>
+
+    <div class="sheet-body">
+      <div class="form-block">
+        <div class="field-label-row"><label>纸本与玻璃配色</label></div>
+        <div class="theme-picker-grid" id="themeSwatchGroup" role="radiogroup" aria-label="切换配色">
+          <button type="button" class="theme-card-btn" data-theme-id="woolfelt">
+            <span class="theme-dot" style="background:linear-gradient(135deg,#F2D5A7,#C67B3C)"></span>
+            <span>暖绒羊毛毡</span>
+          </button>
+          <button type="button" class="theme-card-btn active" data-theme-id="iceblue">
+            <span class="theme-dot" style="background:linear-gradient(135deg,#B8D8F8,#5D94D4)"></span>
+            <span>浅雾海盐蓝</span>
+          </button>
+          <button type="button" class="theme-card-btn" data-theme-id="softlilac">
+            <span class="theme-dot" style="background:linear-gradient(135deg,#D5C8F7,#8C76C2)"></span>
+            <span>淡雾丁香紫</span>
+          </button>
+          <button type="button" class="theme-card-btn" data-theme-id="bluebell">
+            <span class="theme-dot" style="background:linear-gradient(135deg,#BCD2FA,#8F86D8)"></span>
+            <span>蓝紫暮光</span>
+          </button>
+          <button type="button" class="theme-card-btn" data-theme-id="mistgreen">
+            <span class="theme-dot" style="background:linear-gradient(135deg,#C4E6D4,#5C9676)"></span>
+            <span>浅云青绿</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-divider"></div>
+
+      <div class="form-block">
+        <div class="field-label-row"><label>校园地图与漫游角色风格（4 套 1:1 对齐）</label></div>
+        <div class="theme-picker-grid" id="mapStyleGroup" role="radiogroup" aria-label="切换校园地图风格">
+          <button type="button" class="theme-card-btn active" data-map-style="woolfelt">
+            <span class="theme-dot" style="background:linear-gradient(135deg,#F2D5A7,#C67B3C)"></span>
+            <span>🦊 暖绒羊毛毡</span>
+          </button>
+          <button type="button" class="theme-card-btn" data-map-style="kawaii">
+            <span class="theme-dot" style="background:linear-gradient(135deg,#FFD1DC,#FFB0C4)"></span>
+            <span>🐱 奶油可爱风</span>
+          </button>
+          <button type="button" class="theme-card-btn" data-map-style="anime">
+            <span class="theme-dot" style="background:linear-gradient(135deg,#FF9BB8,#8E6BE8)"></span>
+            <span>✦ 二次元风</span>
+          </button>
+          <button type="button" class="theme-card-btn" data-map-style="minimal">
+            <span class="theme-dot" style="background:linear-gradient(135deg,#FFFFFF,#DCE6F2);border:1px solid rgba(0,0,0,0.08)"></span>
+            <span>✈️ 纯白极简</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-divider"></div>
+
+      <div class="form-block">
+        <div class="field-label-row"><label>数据备份与恢复</label></div>
+        <div class="two-col-btns">
+          <button type="button" class="secondary-block-btn" id="btnExportBackup">导出备份文件</button>
+          <label class="secondary-block-btn" style="text-align:center;cursor:pointer;">
+            导入备份文件
+            <input type="file" id="inputImportBackup" accept="application/json" hidden>
+          </label>
+        </div>
+        <p class="field-help">用于本机留底或跨设备迁移编辑（包含全部图文数据）；分享成册请使用主界面的「生成 A5 折页」。</p>
+        <button type="button" class="danger-block-btn" id="btnResetBookletSettings" style="margin-top:12px;">清空当前折页并新建空白册</button>
+      </div>
+
+      <div class="settings-divider"></div>
+
+      <div class="form-block">
+        <div class="field-label-row"><label>使用指南</label></div>
+        <div class="guide-card">
+          <div class="guide-item">
+            <span class="guide-num">01</span>
+            <div>
+              <strong>手绘地图一键标点</strong>
+              <p>搜索或点击 38 处校内外真实地标（含南门外卖架、小吃街、瑞幸古茗与电气学院东门），也可缩放手绘地图在任意角落自由落点，配一张照片与 30 字以内的简短记录。</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <span class="guide-num">02</span>
+            <div>
+              <strong>多风格校园漫游</strong>
+              <p>切换到「漫游」模式，在右上角「设置」里自由切换羊毛毡、奶油可爱、二次元风与纯白极简 4 套风格，轻点地面逛南校区，走到建筑与你收录的地点旁，标牌与照片回忆会自动立起来。</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <span class="guide-num">03</span>
+            <div>
+              <strong>导出 A5 折页与双面打印</strong>
+              <p><strong>生成 A5 折页</strong>：输出高清 A5 图片、单页阅读 PDF，或自动骑马钉拼版的 A4 双面对折打印版 PDF。</p>
+            </div>
+          </div>
+          <div class="guide-item">
+            <span class="guide-num">04</span>
+            <div>
+              <strong>离线保存与多册书架</strong>
+              <p>所有图文数据自动保存在本机浏览器，可在「书架」管理多本折页，支持「添加到主屏幕」像独立 App 一样离线打开。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHEET 3: DUAL-CHANNEL EXPORT & A5 PDF -->
+  <div class="ios-sheet tall" id="sheetExport" role="dialog" aria-modal="true" aria-labelledby="sheetExportTitle">
+    <div class="sheet-grabber"></div>
+    <div class="sheet-header">
+      <button class="sheet-text-btn muted" data-close-sheet>关闭</button>
+      <h3 id="sheetExportTitle">导出 A5 折页</h3>
+      <span class="sheet-header-right">ISO A5</span>
+    </div>
+
+    <div class="sheet-body">
+      <div class="export-actions-card">
+        <button class="export-poster-btn" id="btnGeneratePoster">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>生成 9:16 校园足迹海报（适合朋友圈 / 小红书）</span>
+        </button>
+        <button class="export-primary-btn" id="btnNativeShare">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+          <span id="nativeShareText">调用系统分享 · 一键存相册</span>
+        </button>
+        <button class="export-booklet-btn" id="btnExportA4Booklet">
+          <span>下载 A4 双面对折打印版 PDF（自动骑马钉拼版）</span>
+        </button>
+        <div class="export-sub-row">
+          <button class="export-secondary-btn" id="btnExportPdf">A5 单页阅读 PDF</button>
+          <button class="export-secondary-btn" id="btnDownloadAllImgs">逐张下载高清图</button>
+        </div>
+        <p class="export-tip" id="exportEnvTip">打印提示：A4 对折版请在打印店选择<strong>「横向 · 双面短边翻转」</strong>，打印后沿中缝对折即可成册。</p>
+      </div>
+
+      <div class="render-progress" id="renderProgress" hidden>
+        <div class="progress-bar-track"><div class="progress-bar-fill" id="progressBarFill"></div></div>
+        <span id="progressText">正在排印 A5 页面…</span>
+      </div>
+
+      <div class="export-gallery" id="exportGallery"></div>
+    </div>
+  </div>
+
+  <!-- SHEET 4: BOOKSHELF (MULTI-BOOKLET MANAGEMENT) -->
+  <div class="ios-sheet compact" id="sheetBookshelf" role="dialog" aria-modal="true" aria-labelledby="sheetBookshelfTitle">
+    <div class="sheet-grabber"></div>
+    <div class="sheet-header">
+      <button class="sheet-text-btn muted" data-close-sheet>关闭</button>
+      <h3 id="sheetBookshelfTitle">我的书架</h3>
+      <button class="sheet-text-btn primary" id="btnNewBooklet">+ 新建</button>
+    </div>
+    <div class="sheet-body">
+      <div class="bookshelf-list" id="bookshelfList"></div>
+    </div>
+  </div>
+
+  <!-- SHEET 5: 9:16 VERTICAL CAMPUS FOOTPRINT POSTER -->
+  <div class="ios-sheet tall" id="sheetPoster" role="dialog" aria-modal="true" aria-labelledby="sheetPosterTitle">
+    <div class="sheet-grabber"></div>
+    <div class="sheet-header">
+      <button class="sheet-text-btn muted" data-close-sheet>关闭</button>
+      <h3 id="sheetPosterTitle">校园足迹海报</h3>
+      <span class="sheet-header-right">9:16 竖屏</span>
+    </div>
+    <div class="sheet-body poster-sheet-body">
+      <div class="poster-preview-frame" id="posterPreviewFrame">
+        <div class="poster-loading" id="posterLoading">正在绘制高清 9:16 校园足迹海报…</div>
+        <img id="posterPreviewImg" alt="校园足迹海报" hidden>
+      </div>
+      <p class="poster-save-hint" id="posterSaveHint">长按上方海报可直接保存到手机相册或转发朋友圈 / 小红书</p>
+      <div class="poster-actions-row">
+        <button class="export-primary-btn" id="btnSavePoster">保存 / 分享海报</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="btnCloseLightbox" aria-label="关闭预览">✕</button>
+    <div class="lightbox-stage">
+      <img id="lightboxImg" alt="A5 折页预览">
+    </div>
+    <div class="lightbox-footer">
+      <button class="lightbox-nav" id="btnLightboxPrev">上一页</button>
+      <span id="lightboxCounter">01 / 07</span>
+      <button class="lightbox-nav" id="btnLightboxNext">下一页</button>
+    </div>
+  </div>
+
+  <!-- First-Visit Welcome Floating Pill -->
+  <div class="welcome-roam-pill" id="welcomeRoamPill" hidden>
+    <span class="welcome-roam-text">👋 欢迎来到湖工院南校区 · 轻点地面逛校园，右上角<strong>设置</strong>可切 4 种画风</span>
+    <button type="button" class="welcome-roam-close" id="btnCloseWelcomePill" aria-label="知道了">知道了</button>
+  </div>
+
+  <!-- iOS Floating Toast -->
+  <div class="ios-toast" id="iosToast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js?v=49"></script>
+  <script src="js/exif.js?v=49"></script>
+  <script src="js/campus-map.js?v=49"></script>
+  <script src="js/fox-roam.js?v=49"></script>
+  <script src="js/storage.js?v=49"></script>
+  <script src="js/qrcode.js?v=49"></script>
+  <script src="js/renderer.js?v=49"></script>
+  <script src="js/app.js?v=49"></script>
+</body>
+</html>
